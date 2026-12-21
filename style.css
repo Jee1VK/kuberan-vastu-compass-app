@@ -4641,3 +4641,44 @@ input:checked + .slider:before {
     gap: 6px;
   }
 }
+
+/* ----------------- v5.9.2 Design-Studio, Indic & A11y Pass ----------------- */
+/* Generous line-height for Devanagari, Kannada, Tamil & Telugu stacked conjuncts */
+body.lang-indic,
+body.lang-indic p,
+body.lang-indic span,
+body.lang-indic li,
+body.lang-indic button {
+  line-height: 1.75;
+}
+
+/* Minimum 44x44px mobile touch targets on key controls */
+.btn-modal-close,
+.btn-stepper {
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+
+.dock-btn {
+  min-height: 44px;
+}
+
+.dock-label {
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Respect OS motion-reduction preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .dock-center-pulse {
+    display: none !important;
+  }
+}

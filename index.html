@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <title>KUBERAN Vastu Compass - Vedic Architecture & Precision Compass</title>
 
@@ -197,7 +197,7 @@
           </div>
           <div class="room-guidance-status" id="guideStatusText">Rotate device toward auspicious zone</div>
         </div>
-        <button id="btnCloseRoomGuide" class="btn-guide-close" title="Clear room target">✕</button>
+        <button id="btnCloseRoomGuide" class="btn-guide-close" title="Clear room target" aria-label="Clear room target">✕</button>
       </div>
     </div>
 
@@ -255,7 +255,7 @@
       </div>
 
       <!-- 2. Clean, Majestic Hero Bearing Readout (Tap to lock target bearing) -->
-      <div class="bearing-container" id="bearingContainerTap" title="Tap to lock/unlock target bearing">
+      <div class="bearing-container" id="bearingContainerTap" title="Tap to lock or release target bearing">
         <div class="primary-heading">
           <span id="headingDegrees" class="heading-num">0</span>
           <span class="degree-symbol">°</span>
@@ -574,7 +574,7 @@
             <polyline points="9 22 9 12 15 12 15 22"/>
           </svg>
         </span>
-        <span class="dock-label">Room Finder</span>
+        <span class="dock-label" id="lblDockRoom">Room Finder</span>
       </button>
 
       <button class="dock-btn" id="btnDockPlotTilt" title="Plot Tilt / Vidisha Detector">
@@ -583,7 +583,7 @@
             <path d="M2 22h20M2 22L18 6M18 6l4 4M18 6V2"/>
           </svg>
         </span>
-        <span class="dock-label">Plot Tilt</span>
+        <span class="dock-label" id="lblDockTilt">Plot Tilt</span>
       </button>
 
       <button class="dock-btn dock-btn-center" id="btnDockAyadi" title="Ayadi Shadvarga Calculator">
@@ -602,7 +602,7 @@
             <line x1="12" y1="18" x2="12.01" y2="18"/>
           </svg>
         </span>
-        <span class="dock-label">Ayadi Calc</span>
+        <span class="dock-label" id="lblDockAyadi">Ayadi Calc</span>
       </button>
 
       <button class="dock-btn" id="btnDockAudit" title="Vastu Inspection Audit Report">
@@ -615,7 +615,7 @@
             <polyline points="10 9 9 9 8 9"/>
           </svg>
         </span>
-        <span class="dock-label">Audit Report</span>
+        <span class="dock-label" id="lblDockAudit">Audit Report</span>
       </button>
 
       <button class="dock-btn" id="btnDockCalibrate" title="Compass Calibration & Magnetometer">
@@ -626,7 +626,7 @@
             <circle cx="12" cy="12" r="2" fill="currentColor"/>
           </svg>
         </span>
-        <span class="dock-label">Calibrate</span>
+        <span class="dock-label" id="lblDockCalibrate">Calibrate</span>
       </button>
     </nav>
 
@@ -1323,17 +1323,17 @@
           <div class="ayadi-input-group">
             <label for="ayadiLength" class="input-label">Length (Feet)</label>
             <div class="stepper-wrap">
-              <button class="btn-stepper" id="btnStepLengthMinus">-</button>
+              <button class="btn-stepper" id="btnStepLengthMinus" aria-label="Decrease length by 0.5 feet">-</button>
               <input type="number" id="ayadiLength" placeholder="40" value="40" step="0.5" class="stepper-input">
-              <button class="btn-stepper" id="btnStepLengthPlus">+</button>
+              <button class="btn-stepper" id="btnStepLengthPlus" aria-label="Increase length by 0.5 feet">+</button>
             </div>
           </div>
           <div class="ayadi-input-group">
             <label for="ayadiWidth" class="input-label">Width (Feet)</label>
             <div class="stepper-wrap">
-              <button class="btn-stepper" id="btnStepWidthMinus">-</button>
+              <button class="btn-stepper" id="btnStepWidthMinus" aria-label="Decrease width by 0.5 feet">-</button>
               <input type="number" id="ayadiWidth" placeholder="30" value="30" step="0.5" class="stepper-input">
-              <button class="btn-stepper" id="btnStepWidthPlus">+</button>
+              <button class="btn-stepper" id="btnStepWidthPlus" aria-label="Increase width by 0.5 feet">+</button>
             </div>
           </div>
         </div>

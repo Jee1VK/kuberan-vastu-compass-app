@@ -1,5 +1,5 @@
 /**
- * KUBERAN VASTU COMPASS APP v5.9.1
+ * KUBERAN VASTU COMPASS APP v5.9.2
  * High Precision Vedic Architecture & Mobile Compass
  * 
  * ═══════════════════════════════════════════════════════════════════
@@ -622,8 +622,10 @@ const stabilizer = new CompassStabilizer({
     const isAbhijit = dayOfWeek !== 3 && hour >= 11.6 && hour <= 12.4; // Midday Solar Peak
 
     function fmt(h) {
-      const hrs = Math.floor(h);
-      const mins = Math.round((h - hrs) * 60);
+      let totalMins = Math.round(h * 60);
+      totalMins = ((totalMins % 1440) + 1440) % 1440;
+      const hrs = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
       const period = hrs >= 12 ? 'PM' : 'AM';
       const dispHrs = hrs % 12 || 12;
       return dispHrs + ':' + (mins < 10 ? '0' : '') + mins + ' ' + period;
@@ -2429,9 +2431,18 @@ const stabilizer = new CompassStabilizer({
   function setLanguage(langCode) {
     if (!VASTU_DATA.UI[langCode]) return;
     currentLang = langCode;
+    document.documentElement.lang = langCode;
+    document.body.classList.toggle('lang-indic', langCode !== 'en');
     if (langPill) langPill.textContent = langCode.toUpperCase();
 
     const dict = VASTU_DATA.UI[langCode];
+
+    // Localize bottom navigation dock labels
+    setText('lblDockRoom', dict.toolsRoomFinder || 'Room Finder');
+    setText('lblDockTilt', dict.toolsPlotTilt || 'Plot Tilt');
+    setText('lblDockAyadi', dict.ayadiTitle || 'Ayadi Calc');
+    setText('lblDockAudit', dict.toolsAudit || 'Audit Report');
+    setText('lblDockCalibrate', dict.calibrate || 'Calibrate');
 
     // Update Header
     setText('lblModeVastu', dict.vastuMode || 'Vastu Compass');
@@ -3938,6 +3949,17 @@ https://kuberansilks.com/`;
       generateQrCode();
     });
     if (btnCloseModal) btnCloseModal.addEventListener('click', () => infoModal.classList.add('hidden'));
+
+    // Keyboard Accessibility: Escape closes any visible modal dialog
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop:not(.hidden)').forEach((modal) => {
+          if (modal.id !== 'firstLaunchDisclaimerModal') {
+            modal.classList.add('hidden');
+          }
+        });
+      }
+    });
 
     // Calibration Modal Trigger & Controls
     if (btnCalibrate) {
