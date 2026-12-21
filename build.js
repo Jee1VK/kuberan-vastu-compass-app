@@ -206,7 +206,7 @@ const manifest = {
   bundleUrl: `${OTA_BASE_URL}/ota-bundle.zip`,
   sha256,
   sizeBytes: zipBuf.length,
-  notes: 'PWA-style Over-The-Air live updates, offline WMM-2025 geomagnetism, circular trigonometric sensor fusion.'
+  notes: 'v5.9.2: design-studio A11y polish, Indic line-height, dock i18n, Muhurta fmt fix, DPDP controls & synced version tags.'
 };
 const otaManifestPath = path.join(rootDir, 'ota-manifest.json');
 fs.writeFileSync(otaManifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');

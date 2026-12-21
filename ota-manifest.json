@@ -1,9 +1,9 @@
 {
   "version": "5.9.2",
   "minNativeVersion": "5.9.0",
-  "buildTime": "2026-12-21T06:43:46.579Z",
+  "buildTime": "2026-12-21T07:20:22.136Z",
   "bundleUrl": "https://jee1vk.github.io/kuberan-vastu-compass-app/ota-bundle.zip",
-  "sha256": "e31533d4ab525bb1c93186ed318cd227a6babe76cca113823b4e32a2f51d7dc7",
-  "sizeBytes": 1860907,
-  "notes": "PWA-style Over-The-Air live updates, offline WMM-2025 geomagnetism, circular trigonometric sensor fusion."
+  "sha256": "73b340df9278a37332e7907606d6abc57d0e1ea52a34226c26495e344290bca6",
+  "sizeBytes": 1859606,
+  "notes": "v5.9.2: design-studio A11y polish, Indic line-height, dock i18n, Muhurta fmt fix, DPDP controls & synced version tags."
 }

@@ -1,5 +1,5 @@
 /**
- * KUBERAN Vastu Compass — ota-updater.js (v5.9.0)
+ * KUBERAN Vastu Compass — ota-updater.js (v5.9.2)
  * PWA-style self-hosted Over-The-Air (OTA) Live Update controller for Capacitor native APKs.
  * Fetches ota-manifest.json over HTTPS, verifies SHA-256 natively, stages in background,
  * and applies seamlessly on user tap or next cold start with automatic crash rollback.
@@ -12,7 +12,7 @@
 
   var MANIFEST_URL = 'https://jee1vk.github.io/kuberan-vastu-compass-app/ota-manifest.json';
   var BUNDLED_VERSION = '5.9.2';
-  var AUTO_CHECK_INTERVAL_MS = 30 * 60 * 1000; // 30 minutes between background checks
+  var AUTO_CHECK_INTERVAL_MS = 2 * 60 * 1000; // 2 minutes between background checks
   var LAST_CHECK_KEY = 'kuberan_ota_last_check_ts';
 
   var isChecking = false;
