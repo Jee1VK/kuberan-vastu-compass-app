@@ -16,8 +16,8 @@
   --kuberan-maroon: #800000;
 
   --text-main: #f1f5f9;
-  --text-muted: #8492a6;
-  --text-dim: #4b5563;
+  --text-muted: #94a3b8;
+  --text-dim: #7b8799;
 
   --accent-cyan: #38bdf8;
   --accent-glow: rgba(56, 189, 248, 0.4);
@@ -47,7 +47,7 @@ body.theme-minimal {
 
   --text-main: #fafafa;
   --text-muted: #a1a1aa;
-  --text-dim: #52525b;
+  --text-dim: #8a8a93;
 
   --accent-cyan: #ffffff;
   --accent-glow: rgba(255, 255, 255, 0.25);
@@ -73,8 +73,8 @@ body.theme-marine {
   --border-subtle: rgba(212, 163, 89, 0.15);
 
   --text-main: #f7eedd;
-  --text-muted: #bda787;
-  --text-dim: #8c7b64;
+  --text-muted: #cbb79a;
+  --text-dim: #a8967c;
 
   --accent-cyan: #d4a359;
   --accent-glow: rgba(212, 163, 89, 0.45);
@@ -100,8 +100,8 @@ body.theme-night {
   --border-subtle: rgba(239, 68, 68, 0.15);
 
   --text-main: #fca5a5;
-  --text-muted: #b91c1c;
-  --text-dim: #651212;
+  --text-muted: #ef7070;
+  --text-dim: #d45d5d;
 
   --accent-cyan: #ef4444;
   --accent-glow: rgba(239, 68, 68, 0.5);
@@ -4681,4 +4681,70 @@ body.lang-indic button {
   .dock-center-pulse {
     display: none !important;
   }
+}
+
+/* ----------------- v6.0.0 WCAG 2.2 AA, Focus, Tabular-Nums & Safe Area ----------------- */
+/* Global keyboard focus ring (WCAG 2.2 SC 2.4.7) */
+:focus-visible {
+  outline: 2px solid var(--kuberan-gold, #C5A059) !important;
+  outline-offset: 2px !important;
+}
+
+.btn-modal-close:focus-visible {
+  outline: 2px solid var(--kuberan-gold, #C5A059) !important;
+  outline-offset: 2px !important;
+}
+
+/* Tabular numerals on all precision numeric readouts */
+.heading-num,
+.telemetry-pill .val,
+.plot-degrees-val,
+.stepper-input,
+.tilt-value,
+#headingDegrees,
+#gpsLat,
+#gpsLng,
+#calActiveOffsetVal {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Allow text selection on informational content, addresses, and reports */
+p, code, pre, .report-val, .legal-card, .audit-report-text, .inspector-summary, .pada-effect-text {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Horizontal safe-area insets for landscape & foldables (Android 15/16+) */
+.app-container {
+  padding-left: max(12px, env(safe-area-inset-left, 0px));
+  padding-right: max(12px, env(safe-area-inset-right, 0px));
+}
+
+/* Indic line-height coverage on headings, labels, and selects too */
+body.lang-indic h1,
+body.lang-indic h2,
+body.lang-indic h3,
+body.lang-indic h4,
+body.lang-indic label,
+body.lang-indic select,
+body.lang-indic input {
+  line-height: 1.7;
+}
+
+/* Prevent horizontal overflow at 320px in readout aux bar */
+.readout-aux-bar {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Ensure 44px minimum height on header icon buttons */
+.icon-btn,
+.ar-close-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Color-scheme hint for OS native controls */
+:root {
+  color-scheme: dark;
 }

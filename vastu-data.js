@@ -415,7 +415,7 @@ const VASTU_DATA = {
     }
   ],
 
-  // 16 MahaVastu Zones (22.5° sectors)
+  // 16 Shodasha Zones (22.5° sectors)
   ZONES_16: [
     { id: 'N', label: 'North', sanskrit: 'Uttara', startDeg: 348.75, endDeg: 11.25, centerDeg: 0, element: 'water', attribute: 'Wealth & Opportunities', attributeHi: 'धन एवं नए अवसर', attributeKn: 'ಸಂಪತ್ತು & ಹೊಸ ಅವಕಾಶ', attributeTa: 'செல்வம் & புதிய வாய்ப்புகள்', attributeTe: 'సంపద & నూతన అవకాశాలు' },
     { id: 'NNE', label: 'North-North-East', sanskrit: 'Uttara-Īśānya', startDeg: 11.25, endDeg: 33.75, centerDeg: 22.5, element: 'water', attribute: 'Vitality & Rejuvenation', attributeHi: 'आरोग्य एवं जीवनी शक्ति', attributeKn: 'ಆರೋಗ್ಯ & ಚೇತರಿಕೆ', attributeTa: 'ஆரோக்கியம் & நலம்', attributeTe: 'ఆరోగ్యం & స్వస్థత' },
@@ -432,14 +432,14 @@ const VASTU_DATA = {
     { id: 'W', label: 'West', sanskrit: 'Paścima', startDeg: 258.75, endDeg: 281.25, centerDeg: 270, element: 'space', attribute: 'Gains & Commercial Profits', attributeHi: 'प्राप्ति एवं व्यापारिक लाभ', attributeKn: 'ಲಾಭ & ವ್ಯಾಪಾರ ಯಶಸ್ಸು', attributeTa: 'லாபம் & வியாபார மேன்மை', attributeTe: 'లాభాలు & వ్యాపార విజయం' },
     { id: 'WNW', label: 'West-North-West', sanskrit: 'Paścima-Vāyavya', startDeg: 281.25, endDeg: 303.75, centerDeg: 292.5, element: 'space', attribute: 'Release of Grief & Depression', attributeHi: 'अवसाद एवं तनाव मुक्ति', attributeKn: 'ಒತ್ತಡ ನಿವಾರಣೆ', attributeTa: 'மன அழுத்தம் நீங்குதல்', attributeTe: 'ఒత్తిడి నివారణ' },
     { id: 'NW', label: 'North-West', sanskrit: 'Vāyavya', startDeg: 303.75, endDeg: 326.25, centerDeg: 315, element: 'air', attribute: 'Support & Banking Assistance', attributeHi: 'सहयोग एवं बैंकिंग सहायता', attributeKn: 'ಬೆಂಬಲ & ಬ್ಯಾಂಕಿಂಗ್ ನೆರವು', attributeTa: 'உதவி & வங்கி ஆதரவு', attributeTe: 'మద్దతు & బ్యాంకింగ్ సహాయం' },
-    { id: 'NNW', label: 'North-North-West', sanskrit: 'Uttara-Vāyavya', startDeg: 326.25, endDeg: 348.75, centerDeg: 337.5, element: 'water', attribute: 'Attraction & Charm', attributeHi: 'आकर्षण एवं मधुर संबंध', attributeKn: 'ಆಕರ್ಷಣೆ & ನಲ್ಲಡಿಕೆ', attributeTa: 'ஈர்ப்பு & நல்லுறவு', attributeTe: 'ఆకర్షణ & సత్సంబంధాలు' }
+    { id: 'NNW', label: 'North-North-West', sanskrit: 'Uttara-Vāyavya', startDeg: 326.25, endDeg: 348.75, centerDeg: 337.5, element: 'water', attribute: 'Attraction & Charm', attributeHi: 'आकर्षण एवं मधुर संबंध', attributeKn: 'ಆಕರ್ಷಣೆ & ಸೌಹಾರ್ದತೆ', attributeTa: 'ஈர்ப்பு & நல்லுறவு', attributeTe: 'ఆకర్షణ & సత్సంబంధాలు' }
   ],
 
   // 32 Pada Devata Chakra (Entrances / Doors according to Vishwakarma Prakash)
   // 11.25° each, starting from NE clockwise
   PADAS_32: [
 // East Wall (E1 to E8)
-    { id: 'E1', pada: 'E1', devata: 'Śikhī (शिखी)', startDeg: 45, endDeg: 56.25, grade: 'C', effectEn: 'Agni-dominant pada; classical treatises advise caution for main entrance', effectHi: 'अग्नि भय एवं नेत्र विकार', effectKn: 'ಅಗ್ನಿ ಅಪಾಯ ಹಾಗೂ ದೃಷ್ಟಿ ದೋಷ', effectTa: 'தீ விபத்து ஆபத்து, கண் கோளாறு', effectTe: 'అగ్ని ప్రమాద భయం, కంటి సమస్యలు' },
+    { id: 'E1', pada: 'E1', devata: 'Śikhī (शिखी)', startDeg: 45, endDeg: 56.25, grade: 'C', effectEn: 'Agni-dominant pada; classical treatises advise caution for main entrance', effectHi: 'अग्नि-प्रधान पद; शास्त्रीय ग्रंथ मुख्य द्वार हेतु सावधानी की सलाह देते हैं', effectKn: 'ಅಗ್ನಿ ಪ್ರಧಾನ ಪದ; ಮುಖ್ಯ ದ್ವಾರಕ್ಕೆ ಶಾಸ್ತ್ರೀಯ ಗ್ರಂಥಗಳು ಎಚ್ಚರಿಕೆ ನೀಡುತ್ತವೆ', effectTa: 'அக்னி முதன்மைப் பாதம்; முதன்மை வாயிலுக்கு மரபு நூல்கள் எச்சரிக்கின்றன', effectTe: 'అగ్ని ప్రధాన పదం; ప్రధాన ద్వారం కోసం శాస్త్రీయ గ్రంథాలు జాగ్రత్త సూచిస్తాయి' },
     { id: 'E2', pada: 'E2', devata: 'Parjanya (पर्जन्य)', startDeg: 56.25, endDeg: 67.5, grade: 'B', effectEn: 'Heavy expenses, female discord', effectHi: 'अत्यधिक व्यय एवं पारिवारिक कलह', effectKn: 'ಹೆಚ್ಚು ಖರ್ಚು ಹಾಗೂ ಭಿನ್ನಾಭಿಪ್ರಾಯ', effectTa: 'அதிக செலவு, குடும்ப மனஸ்தாபம்', effectTe: 'అధిక ఖర్చులు, కుటుంబ కలహాలు' },
     { id: 'E3', pada: 'E3', devata: 'Jayanta (जयन्त)', startDeg: 67.5, endDeg: 78.75, grade: 'A', effectEn: 'Highly auspicious entrance pada for prosperity and success', effectHi: 'प्रचुर धन लाभ, विजय एवं सफलता', effectKn: 'ಅಪಾರ ಧನಲಾಭ, ವಿಜಯ ಮತ್ತು ಸಮೃದ್ಧಿ', effectTa: 'அளப்பரிய செல்வம், வெற்றி மற்றும் மேன்மை', effectTe: 'అపార ధనలాభం, విజయం, మహా భాగ్యం' },
     { id: 'E4', pada: 'E4', devata: 'Indra (इन्द्र)', startDeg: 78.75, endDeg: 90, grade: 'A', effectEn: 'Royal favor, government support, prosperity', effectHi: 'राजकृपा, सरकारी लाभ एवं मान-प्रतिष्ठा', effectKn: 'ರಾಜಾಶ್ರಯ, ಸರ್ಕಾರಿ ಗೌರವ ಹಾಗೂ ಐಶ್ವರ್ಯ', effectTa: 'அரச ஆதரவு, அரசு சலுகைகள், பெருஞ்செல்வம்', effectTe: 'ప్రభుత్వ సహకారం, కీర్తి ప్రతిష్టలు, ఐశ్వర్యం' },
@@ -449,12 +449,12 @@ const VASTU_DATA = {
     { id: 'E8', pada: 'E8', devata: 'Ākāśa (आकाश)', startDeg: 123.75, endDeg: 135, grade: 'C', effectEn: 'Theft risk, financial volatility', effectHi: 'चोरी का भय एवं धन हानि', effectKn: 'ಕಳ್ಳತನದ ಭಯ ಹಾಗೂ ಧನನಷ್ಟ', effectTa: 'திருட்டு பயம், நிதி இழப்பு', effectTe: 'దొంగతనాల భయం, ఆర్థిక నష్టం' },
 
     // South Wall (S1 to S8)
-    { id: 'S1', pada: 'S1', devata: 'Anila / Agni (अनिल)', startDeg: 135, endDeg: 146.25, grade: 'C', effectEn: 'Harm to children, high utility bills', effectHi: 'संतान को कष्ट एवं अत्यधिक खर्च', effectKn: 'ಸಂತಾನಕ್ಕೆ ತೊಂದರೆ ಹಾಗೂ ಖರ್ಚು', effectTa: 'பிள்ளைகளுக்கு பாதிப்பு, விரயம்', effectTe: 'సంతానానికి కష్టం, అధిక ఖర్చులు' },
+    { id: 'S1', pada: 'S1', devata: 'Anila / Agni (अनिल)', startDeg: 135, endDeg: 146.25, grade: 'C', effectEn: 'Agni-edge pada; classical texts note higher utility demands and advise alternate entrance placement', effectHi: 'अग्नि-कोण पद; पारंपरिक ग्रंथ उच्च व्यय एवं वैकल्पिक प्रवेश की सलाह देते हैं', effectKn: 'ಅಗ್ನಿ ಅಂಚಿನ ಪದ; ಶಾಸ್ತ್ರೀಯ ಗ್ರಂಥಗಳು ಪರ್ಯಾಯ ದ್ವಾರವನ್ನು ಸೂಚಿಸುತ್ತವೆ', effectTa: 'அக்னி விளிம்புப் பாதம்; மாற்று வாயிலை மரபு நூல்கள் பரிந்துரைக்கின்றன', effectTe: 'అగ్ని అంచు పదం; ప్రత్యామ్నాయ ద్వారాన్ని సంప్రదాయ గ్రంథాలు సూచిస్తాయి' },
     { id: 'S2', pada: 'S2', devata: 'Pūṣā (पूषा)', startDeg: 146.25, endDeg: 157.5, grade: 'B', effectEn: 'Service orientation, servitude, bondage', effectHi: 'पराधीनता एवं दासता की स्थिति', effectKn: 'ಪರಾವಲಂಬನೆ ಹಾಗೂ ದಾಸ್ಯ ಮನೋಭಾವ', effectTa: 'அடிமைத்தனம், பிறரை சார்ந்திருத்தல்', effectTe: 'పరాధీనత, ఇతరులపై ఆధారపడుట' },
     { id: 'S3', pada: 'S3', devata: 'Vitatha (वितथ)', startDeg: 157.5, endDeg: 168.75, grade: 'A', effectEn: 'High prosperity, abundance, commercial victory', effectHi: 'उत्तम समृद्धि, प्रचुर धन एवं ऐश्वर्य', effectKn: 'ಉತ್ತಮ ಸಮೃದ್ಧಿ, ಅಪಾರ ಸಂಪತ್ತು', effectTa: 'மிகுந்த செழிப்பு, வணிக வெற்றி, பண வரவு', effectTe: 'మంచి సమృద్ధి, అపార సంపద, వ్యాపార లాభం' },
-    { id: 'S4', pada: 'S4', devata: 'Gṛhakṣata (गृहक्षत)', startDeg: 168.75, endDeg: 180, grade: 'A', effectEn: 'Good fortune, male progeny, prestige', effectHi: 'सौभाग्य, वंश वृद्धि एवं मान-सम्मान', effectKn: 'ಸೌಭಾಗ್ಯ, ವಂಶೋದ್ಧಾರ ಹಾಗೂ ಕೀರ್ತಿ', effectTa: 'பேரின்பம், நற்பெயர் மற்றும் குடும்ப மேன்மை', effectTe: 'సౌభాగ్యం, వంశాభివృద్ధి, పేరుప్రతిష్టలు' },
-    { id: 'S5', pada: 'S5', devata: 'Yama (यम)', startDeg: 180, endDeg: 191.25, grade: 'C', effectEn: 'Yama zone; classical treatises advise avoiding for primary entrance', effectHi: 'ऋण भार, व्याधि एवं भय', effectKn: 'ಸಾಲದ ಬಾಧೆ ಹಾಗೂ ಅನಾರೋಗ್ಯ', effectTa: 'கடன் சுமை, நோய் மற்றும் பயம்', effectTe: 'అప్పుల బాధ, అనారోగ్యం, భయం' },
-    { id: 'S6', pada: 'S6', devata: 'Gandharva (गन्धर्व)', startDeg: 191.25, endDeg: 202.5, grade: 'C', effectEn: 'Classical texts advise avoiding main door here due to instability', effectHi: 'अपयश, निर्धनता एवं भटकाव', effectKn: 'ಅಪಕೀರ್ತಿ, ಬಡತನ ಮತ್ತು ಅಲೆದಾಟ', effectTa: 'பொருளாதார இழப்பு, அவமானம்', effectTe: 'అపకీర్తి, పేదరికం, నిష్ప్రయోజన ప్రయాణాలు' },
+    { id: 'S4', pada: 'S4', devata: 'Gṛhakṣata (गृहक्षत)', startDeg: 168.75, endDeg: 180, grade: 'A', effectEn: 'Good fortune, family continuity, prestige', effectHi: 'सौभाग्य, परिवार वृद्धि एवं मान-सम्मान', effectKn: 'ಸೌಭಾಗ್ಯ, ಕುಟುಂಬ ಸಮೃದ್ಧಿ ಹಾಗೂ ಕೀರ್ತಿ', effectTa: 'பேரின்பம், நற்பெயர் மற்றும் குடும்ப மேன்மை', effectTe: 'సౌభాగ్యం, కుటుంబాభివృద్ధి, పేరుప్రతిష్టలు' },
+    { id: 'S5', pada: 'S5', devata: 'Yama (यम)', startDeg: 180, endDeg: 191.25, grade: 'C', effectEn: 'Yama zone; classical treatises advise avoiding for primary entrance', effectHi: 'यम क्षेत्र; पारंपरिक ग्रंथ मुख्य द्वार हेतु इससे बचने की सलाह देते हैं', effectKn: 'ಯಮ ವಲಯ; ಮುಖ್ಯ ದ್ವಾರಕ್ಕೆ ಇದನ್ನು ತಪ್ಪಿಸಲು ಶಾಸ್ತ್ರಗಳು ಸೂಚಿಸುತ್ತವೆ', effectTa: 'யம பகுதி; முதன்மை வாயிலுக்கு தவிர்க்க மரபு நூல்கள் கூறுகின்றன', effectTe: 'యమ స్థానం; ప్రధాన ద్వారానికి దీనిని నివారించాలని శాస్త్రాలు సూచిస్తాయి' },
+    { id: 'S6', pada: 'S6', devata: 'Gandharva (गन्धर्व)', startDeg: 191.25, endDeg: 202.5, grade: 'C', effectEn: 'Classical texts advise avoiding main door here due to instability', effectHi: 'अस्थिरता के कारण पारंपरिक ग्रंथ यहाँ मुख्य द्वार से बचने की सलाह देते हैं', effectKn: 'ಅಸ್ಥಿರತೆಯ ಕಾರಣ ಮುಖ್ಯ ದ್ವಾರಕ್ಕೆ ಶಾಸ್ತ್ರಗಳು ಇದನ್ನು ಶಿಫಾರಸು ಮಾಡುವುದಿಲ್ಲ', effectTa: 'நிலையற்ற தன்மை காரணமாக முதன்மை வாயிலுக்குத் தவிர்க்கப் பரிந்துரை', effectTe: 'అస్థిరత కారణంగా ప్రధాన ద్వారానికి దీనిని నివారించాలని సూచన' },
     { id: 'S7', pada: 'S7', devata: 'Bhṛṅgarāja (भृङ्गराज)', startDeg: 202.5, endDeg: 213.75, grade: 'C', effectEn: 'Loss of energy, decline of wealth', effectHi: 'ऊर्जा ह्रास एवं धन का अपव्यय', effectKn: 'ಶಕ್ತಿ ಕುಂದುವುದು ಹಾಗೂ ಆರ್ಥಿಕ ನಷ್ಟ', effectTa: 'ஆற்றல் இழப்பு, வீண் செலவு', effectTe: 'శక్తి క్షీణించుట, ఆర్థిక నష్టాలు' },
     { id: 'S8', pada: 'S8', devata: 'Mṛga (मृग)', startDeg: 213.75, endDeg: 225, grade: 'C', effectEn: 'Isolation, sorrow, weakened stability', effectHi: 'एकाकीपन, संताप एवं असुरक्षा', effectKn: 'ಒಂಟಿತನ, ದುಃಖ ಹಾಗೂ ಅಸ್ಥಿರತೆ', effectTa: 'தனிமை, மனக்கவலை, நிலையற்ற தன்மை', effectTe: 'ఒంటరితనం, మానసిక వేదన, అస్థిరత' },
 
@@ -464,18 +464,18 @@ const VASTU_DATA = {
     { id: 'W3', pada: 'W3', devata: 'Sugrīva (सुग्रीव)', startDeg: 247.5, endDeg: 258.75, grade: 'A', effectEn: 'Auspicious west entrance for commerce and good reputation', effectHi: 'अथाह धन संपदा, व्यापार वृद्धि एवं यश', effectKn: 'ಅಪಾರ ಧನ ಸಂಪತ್ತು, ವ್ಯಾಪಾರ ವೃದ್ಧಿ', effectTa: 'பெரும் செல்வம், வணிக விரிவாக்கம், புகழ்', effectTe: 'అపార ధన సంపద, వ్యాపార విస్తరణ' },
     { id: 'W4', pada: 'W4', devata: 'Puṣpadanta (पुष्पदन्त)', startDeg: 258.75, endDeg: 270, grade: 'A', effectEn: 'Intellectual brilliance, prosperity, contentment', effectHi: 'बुद्धि कौशल, अखंड सौभाग्य एवं आनंद', effectKn: 'ಬುದ್ಧಿವಂತಿಕೆ, ಅಖಂಡ ಸೌಭಾಗ್ಯ ಮತ್ತು ಆನಂದ', effectTa: 'அறிவுக்கூர்மை, மகிழ்ச்சி, தொடர் வெற்றி', effectTe: 'మేధోశక్తి, అఖండ సౌభాగ్యం, ఆనందం' },
     { id: 'W5', pada: 'W5', devata: 'Varuṇa (वरुण)', startDeg: 270, endDeg: 281.25, grade: 'B', effectEn: 'High ambitions, fluctuating fortunes', effectHi: 'अत्यधिक महत्वाकांक्षा एवं उतार-चढ़ाव', effectKn: 'ಅತಿಯಾದ ಮಹತ್ವಾಕಾಂಕ್ಷೆ, ಏಳುಬೀಳು', effectTa: 'அதிக ஆசை, ஏற்ற இறக்கங்கள்', effectTe: 'అధిక ఆశలు, హెచ్చుతగ్గులు' },
-    { id: 'W6', pada: 'W6', devata: 'Asura (असुर)', startDeg: 281.25, endDeg: 292.5, grade: 'C', effectEn: 'Depression, exhaustion, heavy loans', effectHi: 'मानसिक तनाव, अवसाद एवं ऋण', effectKn: 'ಮಾನಸಿಕ ಒತ್ತಡ, ಸಾಲ ಹಾಗೂ ಆಯಾಸ', effectTa: 'மன அழுத்தம், சோர்வு, கடன் சுமை', effectTe: 'మానసిక ఒత్తిడి, నిరాశ, అప్పులు' },
-    { id: 'W7', pada: 'W7', devata: 'Śoṣa (शोष)', startDeg: 292.5, endDeg: 303.75, grade: 'C', effectEn: 'Addiction, drying of cash reserves', effectHi: 'व्यसन, धन का क्षय एवं निराशा', effectKn: 'ದುಶ್ಚಟಗಳು, ಸಂಪತ್ತಿನ ಕ್ಷೀಣತೆ', effectTa: 'கெட்ட பழக்கங்கள், பணம் கரைதல்', effectTe: 'చెడు వ్యసనాలు, ధన నష్టం' },
-    { id: 'W8', pada: 'W8', devata: 'Pāpayakṣmā (पापयक्ष्मा)', startDeg: 303.75, endDeg: 315, grade: 'C', effectEn: 'Classical texts caution against main doorway placement; recommend service openings', effectHi: 'निरंतर रोग एवं कार्यों में बाधाएं', effectKn: 'ನಿರಂತರ ಕಾಯಿಲೆ ಹಾಗೂ ಕಾರ್ಯಗಳಲ್ಲಿ ಅಡೆತಡೆ', effectTa: 'தொடர் வியாதிகள், காரியத் தடைகள்', effectTe: 'నిరంతర రోగాలు, పనులలో ఆటంకాలు' },
+    { id: 'W6', pada: 'W6', devata: 'Asura (असुर)', startDeg: 281.25, endDeg: 292.5, grade: 'C', effectEn: 'Classical texts advise avoiding main door here; associated with restlessness and high expenses', effectHi: 'पारंपरिक ग्रंथ मुख्य द्वार हेतु इससे बचने की सलाह देते हैं; अस्थिरता एवं अधिक व्यय से जुड़ा पद', effectKn: 'ಮುಖ್ಯ ದ್ವಾರಕ್ಕೆ ಇದನ್ನು ತಪ್ಪಿಸಲು ಶಾಸ್ತ್ರೀಯ ಸೂಚನೆ; ಅಸ್ಥಿರತೆ ಮತ್ತು ಅಧಿಕ ವೆಚ್ಚಕ್ಕೆ ಸಂಬಂಧಿತ', effectTa: 'முதன்மை வாயிலுக்குத் தவிர்க்க மரபு பரிந்துரை; அமைதியின்மை மற்றும் அதிக செலவுடன் தொடர்புடையது', effectTe: 'ప్రధాన ద్వారానికి నివారించాలని శాస్త్రీయ సూచన; అస్థిరత మరియు అధిక ఖర్చులతో కూడిన స్థానం' },
+    { id: 'W7', pada: 'W7', devata: 'Śoṣa (शोष)', startDeg: 292.5, endDeg: 303.75, grade: 'C', effectEn: 'Traditional texts caution against main entrance here due to resource depletion themes', effectHi: 'संसाधन व्यय के कारण पारंपरिक ग्रंथ यहाँ मुख्य प्रवेश हेतु सावधानी सुझाते हैं', effectKn: 'ಸಂಪನ್ಮೂಲ ವ್ಯಯದ ಕಾರಣ ಮುಖ್ಯ ದ್ವಾರಕ್ಕೆ ಶಾಸ್ತ್ರೀಯ ಎಚ್ಚರಿಕೆ ನೀಡಲಾಗಿದೆ', effectTa: 'வளங்கள் குறைவதற்கான வாய்ப்புள்ளதால் முதன்மை வாயிலுக்கு எச்சரிக்கை', effectTe: 'వనరుల క్షీణత కారణంగా ప్రధాన ద్వారానికి సంప్రదాయ జాగ్రత్త సూచన' },
+    { id: 'W8', pada: 'W8', devata: 'Pāpayakṣmā (पापयक्ष्मा)', startDeg: 303.75, endDeg: 315, grade: 'C', effectEn: 'Classical texts caution against main doorway placement; recommend service openings', effectHi: 'पारंपरिक ग्रंथ मुख्य द्वार के स्थान पर सेवा/सहायक द्वार की सलाह देते हैं', effectKn: 'ಮುಖ್ಯ ದ್ವಾರದ ಬದಲು ಸೇವಾ ದ್ವಾರಕ್ಕೆ ಶಾಸ್ತ್ರೀಯ ಗ್ರಂಥಗಳು ಶಿಫಾರಸು ಮಾಡುತ್ತವೆ', effectTa: 'முதன்மை வாயிலுக்கு பதிலாக சேவை வாயிலுக்கு மரபு நூல்கள் பரிந்துரைக்கின்றன', effectTe: 'ప్రధాన ద్వారానికి బదులుగా సేవా ద్వారానికి సంప్రదాయ గ్రంథాలు సూచిస్తాయి' },
 
     // North Wall (N1 to N8)
-    { id: 'N1', pada: 'N1', devata: 'Roga (रोग)', startDeg: 315, endDeg: 326.25, grade: 'C', effectEn: 'Classical texts recommend service utility access rather than main portal', effectHi: 'दीर्घकालिक व्याधि एवं कानूनी उलझनें', effectKn: 'ದೀರ್ಘಕಾಲದ ಅನಾರೋಗ್ಯ ಮತ್ತು ವ್ಯಾಜ್ಯ', effectTa: 'நீண்டகால நோய்கள், சட்ட சிக்கல்கள்', effectTe: 'దీర్ఘకాలిక వ్యాధులు, కోర్టు చిక్కులు' },
+    { id: 'N1', pada: 'N1', devata: 'Roga (रोग)', startDeg: 315, endDeg: 326.25, grade: 'C', effectEn: 'Classical texts recommend service utility access rather than main portal', effectHi: 'पारंपरिक ग्रंथ मुख्य द्वार के स्थान पर उपयोगिता/सेवा प्रवेश की सलाह देते हैं', effectKn: 'ಮುಖ್ಯ ದ್ವಾರದ ಬದಲು ಸೇವಾ ಬಳಕೆಯ ಪ್ರವೇಶಕ್ಕೆ ಶಾಸ್ತ್ರೀಯ ಸಲಹೆ', effectTa: 'முதன்மை வாயிலுக்கு பதிலாக சேவைப் பயன்பாட்டு வழியைப் பரிந்துரைக்கின்றன', effectTe: 'ప్రధాన ద్వారానికి బదులుగా సేవా ప్రవేశానికి శాస్త్రీయ సూచన' },
     { id: 'N2', pada: 'N2', devata: 'Nāga (नाग)', startDeg: 326.25, endDeg: 337.5, grade: 'C', effectEn: 'Jealousy from relatives, secret enemies', effectHi: 'ईर्ष्या, गुप्त शत्रु एवं विश्वासघात', effectKn: 'ಅಸೂಯೆ, ಗುಪ್ತ ಶತ್ರುಗಳು ಹಾಗೂ ಮೋಸ', effectTa: 'பொறாமை, மறைமுக எதிரிகள், ஏமாற்றம்', effectTe: 'అసూయ, రహస్య శత్రువులు, మోసం' },
     { id: 'N3', pada: 'N3', devata: 'Mukhya (मुख्य)', startDeg: 337.5, endDeg: 348.75, grade: 'A', effectEn: 'Premier north entrance recommended for peace and prosperity', effectHi: 'खजाने में वृद्धि, अपार धन एवं शांति', effectKn: 'ಖಜಾನೆ ವೃದ್ಧಿ, ಅಪಾರ ಸಂಪತ್ತು ಮತ್ತು ಶಾಂತಿ', effectTa: 'கஜானா பெருகுதல், அளவற்ற செல்வம், அமைதி', effectTe: 'ఖజానా సమృద్ధి, అపార ధనం, మనశ్శాంతి' },
     { id: 'N4', pada: 'N4', devata: 'Bhallāṭa (भल्लाट)', startDeg: 348.75, endDeg: 360, grade: 'A', effectEn: 'Revered pada for enduring family heritage and prosperity', effectHi: 'पैतृक संपत्ति, धन वृद्धि एवं वैभव', effectKn: 'ಪಿತ್ರಾರ್ಜಿತ ಆಸ್ತಿ, ಐಶ್ವರ್ಯ ಮತ್ತು ಕೀರ್ತಿ', effectTa: 'பரம்பரை சொத்து, பெரும் தனலாபம், புகழ்', effectTe: 'వంశపారంపర్య ఆస్తి, సిరిసంపదలు, కీర్తి' },
     { id: 'N5', pada: 'N5', devata: 'Soma / Kubera (सोम)', startDeg: 0, endDeg: 11.25, grade: 'A', effectEn: 'Grace of Lord Kubera, spiritual and material elevation', effectHi: 'कुबेर कृपा, धार्मिक एवं भौतिक उन्नति', effectKn: 'ಕುಬೇರಾನುಗ್ರಹ, ಆಧ್ಯಾತ್ಮಿಕ ಹಾಗೂ ಲೌಕಿಕ ಉನ್ನತಿ', effectTa: 'குபேர அருள், ஆன்மீக மற்றும் உலகியல் உயர்வு', effectTe: 'కుబేర కటాక్షం, ఆధ్యాత్మిక మరియు లౌకిక ఉన్నతి' },
     { id: 'N6', pada: 'N6', devata: 'Bhujaṅga (भुजङ्ग)', startDeg: 11.25, endDeg: 22.5, grade: 'B', effectEn: 'Misunderstanding with children, mood swings', effectHi: 'संतान से मतभेद एवं चंचलता', effectKn: 'ಮಕ್ಕಳೊಂದಿಗೆ ಭಿನ್ನಾಭಿಪ್ರಾಯ', effectTa: 'பிள்ளைகளுடன் மனஸ்தாபம்', effectTe: 'పిల్లలతో అభిప్రాయ భేదాలు' },
-    { id: 'N7', pada: 'N7', devata: 'Aditi (अदिति)', startDeg: 22.5, endDeg: 33.75, grade: 'B', effectEn: 'Restlessness, over-expenditure by women', effectHi: 'मानसिक बेचैनी एवं अत्यधिक खर्च', effectKn: 'ಮಾನಸಿಕ ಚಡಪಡಿಕೆ ಹಾಗೂ ಅಧಿಕ ವೆಚ್ಚ', effectTa: 'மன அமைதியின்மை, வீண் செலவு', effectTe: 'మానసిక ఆందోళన, అధిక ఖర్చులు' },
+    { id: 'N7', pada: 'N7', devata: 'Aditi (अदिति)', startDeg: 22.5, endDeg: 33.75, grade: 'B', effectEn: 'Restlessness, tendency toward unplanned household expenses', effectHi: 'मानसिक बेचैनी एवं अत्यधिक खर्च', effectKn: 'ಮಾನಸಿಕ ಚಡಪಡಿಕೆ ಹಾಗೂ ಅಧಿಕ ವೆಚ್ಚ', effectTa: 'மன அமைதியின்மை, வீண் செலவு', effectTe: 'మానసిక ఆందోళన, అధిక ఖర్చులు' },
     { id: 'N8', pada: 'N8', devata: 'Diti (दिति)', startDeg: 33.75, endDeg: 45, grade: 'B', effectEn: 'Lack of vision, narrow thinking', effectHi: 'दृष्टिकोण में संकीर्णता एवं असंतोष', effectKn: 'ಸಂಕುಚಿತ ಮನೋಭಾವ ಹಾಗೂ ಅಸಂತೃಪ್ತಿ', effectTa: 'குறுகிய பார்வை, மனநிறைவின்மை', effectTe: 'సంకుచిత ఆలోచన, అసంతృప్తి' }
   ],
 
@@ -510,7 +510,7 @@ const VASTU_DATA = {
       effect: {
         en: 'Amṛta Tattva: Traditional zone of mental clarity, morning solar receptivity, and spiritual calm.',
         hi: 'अमृत तत्व: मानसिक स्पष्टता, प्रातःकालीन सूर्य प्रकाश और आध्यात्मिक शांति का पारंपरिक क्षेत्र।',
-        kn: 'ಅಮೃತ ತತ್ವ: ಮಾನಸಿಕ ಸ್ಪಷ್ಟತೆ, ಬೆಳಗಿನ ಸೂರ್ಯನ ಬೆಳಕು ಮತ್ತು ಆಧ್ಯಾत्मಿಕ ಶಾಂತಿಯ ಸಾಂಪ್ರದಾಯಿಕ ವಲಯ.',
+        kn: 'ಅಮೃತ ತತ್ವ: ಮಾನಸಿಕ ಸ್ಪಷ್ಟತೆ, ಬೆಳಗಿನ ಸೂರ್ಯನ ಬೆಳಕು ಮತ್ತು ಆಧ್ಯಾತ್ಮಿಕ ಶಾಂತಿಯ ಸಾಂಪ್ರದಾಯಿಕ ವಲಯ.',
         ta: 'அமிர்த தத்துவம்: மனத் தெளிவு, காலை சூரிய ஒளி மற்றும் ஆன்மீக அமைதிக்கான பாரம்பரிய பகுதி.',
         te: 'అమృత తత్వం: మానసిక స్పష్టత, ఉదయపు సూర్యరశ్మి మరియు ఆధ్యాత్మిక ప్రశాంతతకు సంప్రదాయ స్థానం.'
       }
@@ -624,7 +624,7 @@ const VASTU_DATA = {
         hi: 'कौशल एवं विजय सिद्धि: कार्य निपुणता, गूढ़ ज्ञान और दीर्घकालिक धन संचय।',
         kn: 'ಕೌಶಲ್ಯ ಮತ್ತು ವಿಜಯ ಸಿದ್ಧಿ: ಕಾರ್ಯ ನೈಪುಣ್ಯತೆ, ಜ್ಞಾನ ಹಾಗೂ ದೀರ್ಘಕಾಲೀನ ಸಂಪತ್ತು.',
         ta: 'திறமை மற்றும் வெற்றி: தொழில் நுட்பம், ஆழ்ந்த அறிவு மற்றும் நீண்டகால செல்வம்.',
-        te: 'నైపుణ్యం మరియు విజయం: వృత్తి నైపుణ్యం, జ್ఞానం మరియు దీర్ఘకాలిక సంపద.'
+        te: 'నైపుణ్యం మరియు విజయం: వృత్తి నైపుణ్యం, ్ఞానం మరియు దీర్ఘకాలిక సంపద.'
       }
     },
     {
@@ -670,7 +670,7 @@ const VASTU_DATA = {
       effect: {
         en: 'Structural Support & Velocity: Accelerates dispatch, institutional backing, and disciplined order.',
         hi: 'संरचनात्मक सहयोग एवं गति: तीव्र व्यापारिक संचलन, संस्थागत समर्थन और अनुशासन।',
-        kn: 'ಬೆಂಬಲ ಮತ್ತು ವೇಗವರ್ধಕ: ವೇಗದ ವ್ಯಾಪಾರ ಚಲನೆ ಮತ್ತು ಸಾಂಸ್ಥಿಕ ಬೆಂಬಲ.',
+        kn: 'ಬೆಂಬಲ ಮತ್ತು ವೇಗವರ್ಧಕ: ವೇಗದ ವ್ಯಾಪಾರ ಚಲನೆ ಮತ್ತು ಸಾಂಸ್ಥಿಕ ಬೆಂಬಲ.',
         ta: 'கட்டமைப்பு ஆதரவு மற்றும் வேகம்: விரைவான வணிக சுழற்சி மற்றும் நிறுவன ஆதரவு.',
         te: 'నిర్మాణ మద్దతు మరియు వేగం: వేగవంతమైన వ్యాపార చలనం మరియు సంస్థాగత సహకారం.'
       }
@@ -726,31 +726,31 @@ const VASTU_DATA = {
       },
       STAMBHA: {
         id: 'STAMBHA',
-        label: 'Stambha-Vedha — Electric Pole / Pillar Piercing Main Door',
+        label: 'Stambha-Vedha — Electric Pole / Pillar Facing Main Door',
         status: 'dosha',
         badge: '❌ STAMBHA-VEDHA',
-        verdict: 'A pillar, transformer, or pole directly facing the main door splits incoming energy, causing domestic discord or career blocks. Remedy: Install an energized Panchamukhi Hanuman or Ashtamangala brass plaque above the door and place twin Tulsi/Jade plants flanking the entrance.'
+        verdict: 'A pillar, transformer, or pole directly facing the main door interrupts clear approach and sightline. Traditional architectural treatises suggest balancing with clear lighting, symmetric planters flanking the entry, or decorative brass framing above the door.'
       },
       KONA: {
         id: 'KONA',
         label: 'Koṇa-Vedha — Sharp Corner Edge of Opposite Building',
         status: 'dosha',
         badge: '❌ KOṆA-VEDHA',
-        verdict: 'A sharp building corner pointing directly at the main door projects Śūla (spear) energy. Remedy: Place a copper Surya Yantra or convex mirror on the lintel facing the corner and install a solid wooden/marble threshold (Umbartha).'
+        verdict: 'A sharp building corner pointing toward the main door creates visual angular tension. Traditional treatises suggest a solid wooden/marble threshold (Umbartha), balanced exterior lighting, and a small decorative emblem or subtle screening element.'
       },
       KUPA_NALA: {
         id: 'KUPA_NALA',
         label: 'Kūpa / Nālā-Vedha — Open Pit, Borewell or Drain Before Door',
         status: 'dosha',
         badge: '❌ KŪPA/NĀLĀ-VEDHA',
-        verdict: 'An open pit, manhole, or gutter directly in front of the main door causes financial leakage. Remedy: Seal or cover with a heavy stone slab and embed a silver/copper wire under the door threshold.'
+        verdict: 'An open pit, manhole, or gutter directly in front of the main door poses practical safety and hygiene drawbacks. Standard architectural and Vastu guidance recommends sealing or covering it safely with a level stone/concrete slab and keeping the approach dry.'
       },
       CHHAYA: {
         id: 'CHHAYA',
-        label: 'Chhāyā-Vedha — Temple Spire / Flag Shadow Falling on Property',
+        label: 'Chhāyā-Vedha — Tall Spire / Structure Shadow Falling on Property',
         status: 'dosha',
         badge: '❌ CHHĀYĀ-VEDHA',
-        verdict: 'Classical Chhāyā-Vedha (shadow of a temple Shikhara/Dhwaja falling on the house between 9 AM and 3 PM). Remedy: Worship a Sphatik (Crystal) Shiva Linga or Sudarshana Yantra in the NE Mandir and maintain daily evening Ghee Deepam at the entrance.'
+        verdict: 'Classical Chhāyā-Vedha notes when a tall nearby spire or structure casts prolonged shadow over the entry between 9 AM and 3 PM. Traditional treatises suggest brightening the North-East area with natural daylight and maintaining warm ambient entrance lighting in the evening.'
       }
     },
     VITHI_SHULA: {
@@ -773,14 +773,14 @@ const VASTU_DATA = {
         label: 'Nairṛtya Vīthi-Śūla — Road Thrust Hitting South-West (S8/W1)',
         status: 'dosha',
         badge: '❌ NAIRṚTYA VĪTHI-ŚŪLA',
-        verdict: 'Severe Vīthi-Śūla Doṣa! Road spear striking South-West destabilizes the Earth anchor. Remedy: Erect a thick, solid boundary wall facing the road (never put the main gate directly facing the SW road thrust) and install a brass Bhauma/Mangal Yantra.'
+        verdict: 'Classical treatises advise caution when an oncoming T-junction directly faces the South-West corner. Practical architectural guidance recommends a sturdy boundary wall with greenery to buffer noise and headlights, placing the primary gate along a calmer sector where feasible.'
       },
       SE_NW_SHULA: {
         id: 'SE_NW_SHULA',
         label: 'Āgneya / Vāyavya Vīthi-Śūla — Road Thrust Hitting SE or NW',
         status: 'warning',
         badge: '⚠️ MODERATE VĪTHI-ŚŪLA',
-        verdict: 'Moderate road thrust causing fire/expense volatility (SE) or restlessness (NW). Remedy: Install a 9-Pyramid Brass Vastu Strip on the outer compound wall facing the oncoming road.'
+        verdict: 'Moderate T-junction alignment facing SE or NW. Traditional texts suggest buffering the compound wall with landscaping, soft evening lighting, or traditional brass geometric trim.'
       }
     }
   },
@@ -1337,7 +1337,7 @@ const VASTU_DATA = {
     "favored_entrance": [
       "NE",
       "E",
-      "SE"
+      "N"
     ],
     "keyZones": [
       "SE",
@@ -1802,7 +1802,7 @@ const VASTU_DATA = {
       simpleMode: 'साधारण कंपास',
       vastuMode: 'वास्तु कंपास',
       zones8: '8 दिशाएं',
-      zones16: '16 महावास्तु',
+      zones16: '16 षोडश दिशा',
       zones32: '32 पद द्वार',
       themeElemental: 'तत्व रंग',
       themeChakra: 'चक्र शैली',
@@ -1871,7 +1871,7 @@ const VASTU_DATA = {
       simpleMode: 'ಸರಳ ದಿಕ್ಸೂಚಿ',
       vastuMode: 'ವಾಸ್ತು ದಿಕ್ಸೂಚಿ',
       zones8: '8 ದಿಕ್ಕುಗಳು',
-      zones16: '16 ಮಹಾವಾಸ್ತು',
+      zones16: '16 ಷೋಡಶ ದಿಕ್ಕು',
       zones32: '32 ಪದ ದ್ವಾರಗಳು',
       themeElemental: 'ಪಂಚಭೂತ',
       themeChakra: 'ಚಕ್ರ ಶೈಲಿ',
@@ -1940,7 +1940,7 @@ const VASTU_DATA = {
       simpleMode: 'எளிய திசைகாட்டி',
       vastuMode: 'வாஸ்து திசைகாட்டி',
       zones8: '8 திசைகள்',
-      zones16: '16 மஹாவாஸ்து',
+      zones16: '16 திசை',
       zones32: '32 பாத வாசல்கள்',
       themeElemental: 'பூத நிறங்கள்',
       themeChakra: 'சக்கர வடிவம்',
@@ -2009,7 +2009,7 @@ const VASTU_DATA = {
       simpleMode: 'సాధారణ దిక్సూచి',
       vastuMode: 'వాస్తు దిక్సూచి',
       zones8: '8 దిక్కులు',
-      zones16: '16 మహావాస్తు',
+      zones16: '16 షోడశ దిశలు',
       zones32: '32 పద ద్వారాలు',
       themeElemental: 'పంచభూతాలు',
       themeChakra: 'చక్ర శైలి',

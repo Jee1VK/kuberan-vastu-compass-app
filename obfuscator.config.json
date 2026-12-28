@@ -16,7 +16,7 @@
     "splitStringsChunkLength": 10,
     "numbersToExpressions": true,
     "transformObjectKeys": false,
-    "disableConsoleOutput": false,
+    "disableConsoleOutput": true,
     "debugProtection": false,
     "domainLock": [
       "kuberansilks.com",
@@ -42,7 +42,7 @@
     "splitStrings": false,
     "numbersToExpressions": false,
     "transformObjectKeys": false,
-    "disableConsoleOutput": false,
+    "disableConsoleOutput": true,
     "debugProtection": false,
     "domainLock": [
       "kuberansilks.com",

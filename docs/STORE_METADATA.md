@@ -1,7 +1,7 @@
 # KUBERAN VASTU COMPASS • OFFICIAL APP STORE & GOOGLE PLAY STORE METADATA SPECIFICATION
 
 **Application Identifier:** `com.kuberansilks.vastucompass`  
-**Version:** `5.9.0` (Build `2`)  
+**Version:** `6.0.0` (Build `5`)  
 **Publisher:** Kuberan Silks Chickpet, Bengaluru  
 **Dedicated Support Email:** `apps@kuberansilks.in`  
 **Official Website:** `https://kuberansilks.com/`  
@@ -66,13 +66,13 @@ Heritage of Trust & Cultural Authenticity Since 1980.
 - **App Category:** Lifestyle (Application > Lifestyle) OR Tools
 - **Tags:** Vastu Shastra, Compass, Architecture, Floor Plan, Inclinometer, Vedic
 - **Content Rating:** Everyone (IARC certified - 0 violence, 0 user interactions, 0 personal data collected)
-- **Target Audience:** All ages (13+)
+- **Target Audience:** 18+ (Adult architectural utility per DPDP Act 2023)
 
 ### 1.3 Google Play Data Safety Declaration
 - **Data Collected:** None. (Select "No, this app does not collect or share any user data").
 - **Location Access:** Location data is accessed locally in memory solely while the app is in use to calculate geographic True North and magnetic declination via the World Magnetic Model. Coordinates are never transmitted over the network or saved to external servers.
 - **Camera Access:** Camera feed is accessed locally in memory strictly for the optional AR room wall alignment mode. No frames, photos, or videos are recorded or transmitted.
-- **Data Encryption in Transit:** Not applicable (zero network traffic).
+- **Data Encryption in Transit:** TLS/HTTPS in transit for optional read-only OTA manifest check (jee1vk.github.io); zero personal data transmitted.
 - **Data Deletion:** All settings and site walkthrough notes remain in local storage and can be cleared instantly via app settings.
 
 ---
@@ -93,7 +93,7 @@ Heritage of Trust & Cultural Authenticity Since 1980.
 - **Marketing URL:**  
   `https://kuberansilks.com/`
 - **Privacy Policy URL:**  
-  `https://kuberansilks.com/pages/privacy-policy`
+  `https://jee1vk.github.io/kuberan-vastu-compass-app/privacy.html`
 
 ### 2.2 Apple App Privacy (Nutrition Labels)
 - **Data Used to Track You:** None.
@@ -110,11 +110,11 @@ Heritage of Trust & Cultural Authenticity Since 1980.
 
 | Asset Role | Dimensions | File Format & Spec | Location in Project | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Google Play App Icon** | 512 × 512 px | 32-bit PNG (with alpha), < 1024 KB | `assets/store/icon-play-512x512.png` | ✅ Generated |
-| **Apple App Store Icon** | 1024 × 1024 px | 24-bit RGB (FLAT, NO ALPHA), < 2 MB | `assets/store/icon-ios-1024x1024.png` | ✅ Generated |
-| **Google Play Feature Graphic** | 1024 × 500 px | 24-bit RGB PNG (no alpha), < 15 MB | `assets/store/feature-graphic-1024x500.png` | ✅ Generated |
-| **Screenshot 1 - 32 Pada Mandala** | 1080 × 1920 px | 24-bit RGB PNG (9:16 Portrait) | `assets/store/screenshots/screenshot-1-vastu-mandala-32pada.png` | ✅ Generated |
-| **Screenshot 2 - Room Finder** | 1080 × 1920 px | 24-bit RGB PNG (9:16 Portrait) | `assets/store/screenshots/screenshot-2-room-finder-spatial.png` | ✅ Generated |
-| **Screenshot 3 - Ayadi Shadvarga** | 1080 × 1920 px | 24-bit RGB PNG (9:16 Portrait) | `assets/store/screenshots/screenshot-3-ayadi-shadvarga-calc.png` | ✅ Generated |
-| **Screenshot 4 - AR Wall Sighting** | 1080 × 1920 px | 24-bit RGB PNG (9:16 Portrait) | `assets/store/screenshots/screenshot-4-ar-camera-sighting.png` | ✅ Generated |
-| **Screenshot 5 - Plot Tilt & Solar** | 1080 × 1920 px | 24-bit RGB PNG (9:16 Portrait) | `assets/store/screenshots/screenshot-5-plot-tilt-sama-sutra.png` | ✅ Generated |
+| **Google Play App Icon** | 512 × 512 px | 32-bit PNG (with alpha), < 1024 KB | `store-assets/icon-play-512x512.png` | ✅ Generated |
+| **Apple App Store Icon** | 1024 × 1024 px | 24-bit RGB (FLAT, NO ALPHA), < 2 MB | `store-assets/icon-ios-1024x1024.png` | ✅ Generated |
+| **Google Play Feature Graphic** | 1024 × 500 px | 24-bit RGB PNG (no alpha), < 15 MB | `store-assets/feature-graphic-1024x500.png` | ✅ Generated |
+| **Screenshot 1 - 32 Pada Mandala** | 1080 × 1920 px | 24-bit RGB PNG (9:16 Portrait) | `store-assets/screenshots/screenshot-1-vastu-mandala-32pada.png` | ✅ Generated |
+| **Screenshot 2 - Room Finder** | 1080 × 1920 px | 24-bit RGB PNG (9:16 Portrait) | `store-assets/screenshots/screenshot-2-room-finder-spatial.png` | ✅ Generated |
+| **Screenshot 3 - Ayadi Shadvarga** | 1080 × 1920 px | 24-bit RGB PNG (9:16 Portrait) | `store-assets/screenshots/screenshot-3-ayadi-shadvarga-calc.png` | ✅ Generated |
+| **Screenshot 4 - AR Wall Sighting** | 1080 × 1920 px | 24-bit RGB PNG (9:16 Portrait) | `store-assets/screenshots/screenshot-4-ar-camera-sighting.png` | ✅ Generated |
+| **Screenshot 5 - Plot Tilt & Solar** | 1080 × 1920 px | 24-bit RGB PNG (9:16 Portrait) | `store-assets/screenshots/screenshot-5-plot-tilt-sama-sutra.png` | ✅ Generated |

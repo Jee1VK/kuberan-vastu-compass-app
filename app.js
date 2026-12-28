@@ -1,5 +1,5 @@
 /**
- * KUBERAN VASTU COMPASS APP v5.9.2
+ * KUBERAN VASTU COMPASS APP v6.0.0
  * High Precision Vedic Architecture & Mobile Compass
  * 
  * ═══════════════════════════════════════════════════════════════════
@@ -88,10 +88,28 @@
   let precisionConfidenceDeg = null;
   let isArTorchOn = false;
   let isArExpanded = false;
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   let siteWalkthroughLogs = [];
+  let solarMuhurtaIntervalId = null;
+  let isCameraToggling = false;
+  let toastFadeTimer = null;
+  let toastHideTimer = null;
   try {
     const savedLogs = localStorage.getItem('kuberan_site_walkthrough_logs');
-    if (savedLogs) siteWalkthroughLogs = JSON.parse(savedLogs);
+    if (savedLogs) {
+      const parsedLogs = JSON.parse(savedLogs);
+      if (Array.isArray(parsedLogs)) {
+        siteWalkthroughLogs = parsedLogs.filter(it => it && typeof it === 'object').slice(-200);
+      }
+    }
   } catch(e) {}
  // 'Shermukhi', 'Gaumukhi', 'Square_Rectangular'
 
@@ -587,8 +605,8 @@ const stabilizer = new CompassStabilizer({
     const alpha = Math.atan2(sinAlpha, cosAlpha);
     const delta = Math.asin(Math.sin(epsilon) * Math.sin(lambda));
 
-    const gmst = (18.697374558 + 24.06570982441908 * n) % 24;
-    const lmst = ((gmst * 15 + lng) % 360) * rad;
+    const gmst = (((18.697374558 + 24.06570982441908 * n) % 24) + 24) % 24;
+    const lmst = ((((gmst * 15 + lng) % 360) + 360) % 360) * rad;
 
     const H = lmst - alpha;
     const phi = lat * rad;
@@ -596,8 +614,9 @@ const stabilizer = new CompassStabilizer({
     const sinAlt = Math.sin(phi) * Math.sin(delta) + Math.cos(phi) * Math.cos(delta) * Math.cos(H);
     const alt = Math.asin(Math.max(-1, Math.min(1, sinAlt)));
 
-    const sinAz = -Math.cos(delta) * Math.sin(H) / Math.cos(alt);
-    const cosAz = (Math.sin(delta) - Math.sin(phi) * Math.sin(alt)) / (Math.cos(phi) * Math.cos(alt));
+    // Zenith-safe azimuth (avoids dividing by cos(alt) which approaches 0 near zenith)
+    const sinAz = -Math.cos(delta) * Math.sin(H);
+    const cosAz = Math.sin(delta) * Math.cos(phi) - Math.cos(delta) * Math.sin(phi) * Math.cos(H);
     let az = Math.atan2(sinAz, cosAz) * deg;
     if (az < 0) az += 360;
 
@@ -1909,7 +1928,7 @@ const stabilizer = new CompassStabilizer({
     // Plot Shape geometry status (adapts to Commercial vs Residential mode)
     const shapeObj = VASTU_DATA.PLOT_SHAPES && VASTU_DATA.PLOT_SHAPES[selectedPlotShape];
     if (shapeObj && plotShapeBadge && plotShapeAdviceText) {
-      const isCommercial = (appMode === 'commercial');
+      const isCommercial = (propertyType === 'commercial');
       let badgeCls = shapeObj.badgeClass;
       let statusLbl = shapeObj.statusLabel;
       if (!isCommercial) {
@@ -1931,6 +1950,9 @@ const stabilizer = new CompassStabilizer({
 
   // --- Camera AR Mode (v5.5.2 Fullscreen Viewfinder & Spatial HUD) ---
   async function toggleCameraAR() {
+    if (isCameraToggling) return;
+    isCameraToggling = true;
+    try {
     const btnQuickAR = document.getElementById('btnQuickAR');
     const toggleCamera = document.getElementById('toggle-camera-ar');
     const arOverlay = document.getElementById('arFullscreenOverlay');
@@ -2033,7 +2055,10 @@ const stabilizer = new CompassStabilizer({
 
       renderArTapeTicks();
       updateArFullscreenHUD(currentHeading);
-      showToast('📸 AR Viewfinder active: Align crosshairs with room wall');
+      showToast('AR Viewfinder active: Align crosshairs with room wall');
+    }
+    } finally {
+      isCameraToggling = false;
     }
   }
 
@@ -2165,7 +2190,7 @@ const stabilizer = new CompassStabilizer({
     const nextState = forceState !== undefined ? forceState : !isArTorchOn;
     try {
       const capabilities = track.getCapabilities ? track.getCapabilities() : {};
-      if ('torch' in capabilities || true) {
+      if ('torch' in capabilities) {
         await track.applyConstraints({
           advanced: [{ torch: nextState }]
         });
@@ -2174,7 +2199,9 @@ const stabilizer = new CompassStabilizer({
         if (btnArTorchFs) btnArTorchFs.classList.toggle('active', isArTorchOn);
         if (arTorchLabel) arTorchLabel.textContent = isArTorchOn ? 'Torch ON' : 'Torch';
         if (arTorchFsText) arTorchFsText.textContent = isArTorchOn ? 'Torch ON' : 'Torch';
-        showToast(isArTorchOn ? '🔦 Torch Enabled' : 'Torch Disabled');
+        showToast(isArTorchOn ? 'Torch Enabled' : 'Torch Disabled');
+      } else {
+        showToast('Torch not supported on this device lens');
       }
     } catch(err) {
       showToast('Torch not supported on this device lens');
@@ -2387,13 +2414,13 @@ const stabilizer = new CompassStabilizer({
           <div class="walkthrough-item-left">
             <span class="walkthrough-idx">#${index + 1}</span>
             <div>
-              <strong>${item.roomName}</strong>
-              <div style="font-size:0.7rem; color:var(--text-muted);">${item.heading}° • ${item.zoneCode} (${item.zoneName}) • ${item.time}</div>
+              <strong>${escapeHtml(item.roomName)}</strong>
+              <div style="font-size:0.7rem; color:var(--text-muted);">${escapeHtml(item.heading)}° • ${escapeHtml(item.zoneCode)} (${escapeHtml(item.zoneName)}) • ${escapeHtml(item.time)}</div>
             </div>
           </div>
           <div style="display:flex; align-items:center; gap:6px;">
-            <span class="walkthrough-status-pill ${badgeCls}">${item.gradeLabel}</span>
-            <button class="btn-remove-log" data-index="${index}" title="Remove entry">✕</button>
+            <span class="walkthrough-status-pill ${badgeCls}">${escapeHtml(item.gradeLabel)}</span>
+            <button class="btn-remove-log" data-index="${index}" title="Remove entry" aria-label="Remove entry">✕</button>
           </div>
         </div>
       `;
@@ -2792,12 +2819,15 @@ https://kuberansilks.com/`;
 
   // --- Toast Notification ---
   function showToast(msg) {
+    if (!toast) return;
+    clearTimeout(toastFadeTimer);
+    clearTimeout(toastHideTimer);
     toast.textContent = msg;
     toast.classList.remove('hidden');
     toast.classList.remove('fade');
     void toast.offsetWidth;
-    setTimeout(() => toast.classList.add('fade'), 2200);
-    setTimeout(() => toast.classList.add('hidden'), 2600);
+    toastFadeTimer = setTimeout(() => toast.classList.add('fade'), 2200);
+    toastHideTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
   }
 
 
@@ -2829,8 +2859,8 @@ https://kuberansilks.com/`;
     const l = parseFloat(ayadiLength.value);
     const w = parseFloat(ayadiWidth.value);
 
-    if (isNaN(l) || isNaN(w) || l <= 0 || w <= 0) {
-      showToast('Please enter valid length and width');
+    if (isNaN(l) || isNaN(w) || l <= 0 || w <= 0 || l > 100000 || w > 100000) {
+      showToast('Please enter valid dimensions between 0.1 and 100,000 ft');
       return;
     }
 
@@ -3121,7 +3151,7 @@ https://kuberansilks.com/`;
         triggerHapticTick(20);
         showToast('Target bearing cleared');
       }
-      updateHeadingUI(currentHeading);
+      updateHeadingUI(lastCssHeading);
     }
 
     if (bearingContainerTap) bearingContainerTap.addEventListener('click', toggleTargetLock);
@@ -3351,7 +3381,8 @@ https://kuberansilks.com/`;
       }
     }
     refreshSolarMuhurta();
-    setInterval(refreshSolarMuhurta, 60000);
+    if (solarMuhurtaIntervalId) clearInterval(solarMuhurtaIntervalId);
+    solarMuhurtaIntervalId = setInterval(refreshSolarMuhurta, 60000);
 
     if (solarMuhurtaBadge) {
       solarMuhurtaBadge.addEventListener('click', (e) => {
@@ -3819,7 +3850,7 @@ https://kuberansilks.com/`;
         targetDeviationBar.classList.add('hidden');
         showToast('Target bearing cleared');
       }
-      updateHeadingUI(currentHeading);
+      updateHeadingUI(lastCssHeading);
     });
 
     if (btnClearTarget) btnClearTarget.addEventListener('click', () => {
@@ -3828,7 +3859,7 @@ https://kuberansilks.com/`;
       if (btnBearingLock) btnBearingLock.classList.remove('active');
       targetMarkerRing.classList.add('hidden');
       targetDeviationBar.classList.add('hidden');
-      updateHeadingUI(currentHeading);
+      updateHeadingUI(lastCssHeading);
       showToast('Target bearing cleared');
     });
 
@@ -4011,8 +4042,8 @@ https://kuberansilks.com/`;
         const lat = window.lastKnownLat || 12.9716;
         const lng = window.lastKnownLng || 77.5946;
         const sun = calculateSunPosition(lat, lng);
-        if (sun.elevation < 2) {
-          if (!window.confirm(`Sun is currently low or below the horizon (Elevation: ${sun.elevation}°). Point your phone horizontally toward the calculated Sun Azimuth (${sun.azimuth}°) to proceed anyway?`)) return;
+        if (sun.altitude < 2) {
+          if (!window.confirm(`Sun is currently low or below the horizon (Altitude: ${sun.altitude}°). Point your phone horizontally toward the calculated Sun Azimuth (${sun.azimuth}°) to proceed anyway?`)) return;
         } else {
           if (!window.confirm(`Point the top of your phone horizontally toward the Sun (or align it parallel to a vertical object's shadow toward the Sun). Calibrate compass to Astronomical Sun Azimuth (${sun.azimuth}°)?`)) return;
         }
@@ -4025,18 +4056,11 @@ https://kuberansilks.com/`;
       });
     }
 
-    // Universal Backdrop Click-to-Close & Escape Key Handler for all Modals
+    // Universal Backdrop Click-to-Close for all Modals (Escape handled once above, preserving disclaimer)
     document.querySelectorAll('.modal-backdrop').forEach((modal) => {
       modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.classList.add('hidden');
+        if (e.target === modal && modal.id !== 'firstLaunchDisclaimerModal') modal.classList.add('hidden');
       });
-    });
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        document.querySelectorAll('.modal-backdrop:not(.hidden)').forEach((modal) => {
-          modal.classList.add('hidden');
-        });
-      }
     });
 
     // Copy Coordinates Button
@@ -4360,6 +4384,12 @@ https://kuberansilks.com/`;
 
   function destroyCompass() {
     pauseSensors();
+    if (solarMuhurtaIntervalId) {
+      clearInterval(solarMuhurtaIntervalId);
+      solarMuhurtaIntervalId = null;
+    }
+    clearTimeout(toastFadeTimer);
+    clearTimeout(toastHideTimer);
     document.removeEventListener('visibilitychange', onVisibilityChange);
     window.removeEventListener('pagehide', onPageHide);
     window.removeEventListener('pageshow', onPageShow);
@@ -4416,6 +4446,11 @@ https://kuberansilks.com/`;
     window.addEventListener('pagehide', onPageHide);
     window.addEventListener('pageshow', onPageShow);
     setupCapacitorBackButton();
+
+    // Signal native OTA crash-rollback watchdog ONLY after app.js init() succeeds
+    if (window.KuberanOta && typeof window.KuberanOta.notifyReady === 'function') {
+      window.KuberanOta.notifyReady();
+    }
 
     // A saved manual offset shifts EVERY reading. Never let it hide silently.
     if (Math.abs(calibrationOffset) >= 0.5) {
@@ -4734,10 +4769,6 @@ https://kuberansilks.com/`;
       const quickNorthLabelEl = document.getElementById('quickNorthLabel');
       if (btnQuickNorthEl) btnQuickNorthEl.classList.toggle('active', isTrueNorth);
       if (quickNorthLabelEl) quickNorthLabelEl.textContent = isTrueNorth ? 'TRUE' : 'MAG';
-      if (modeTrue && modeMagnetic) {
-        modeTrue.classList.toggle('active', isTrueNorth);
-        modeMagnetic.classList.toggle('active', !isTrueNorth);
-      }
       updateHeading(rawMagneticHeading, true);
     }
   }));

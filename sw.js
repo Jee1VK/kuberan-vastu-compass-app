@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kuberan-vastu-compass-v5.9.2';
+const CACHE_NAME = 'kuberan-vastu-compass-v6.0.0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -46,6 +46,8 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
+  // Only handle same-origin GET requests (never cache cross-origin responses)
+  if (url.origin !== self.location.origin) return;
   const isNavigation = event.request.mode === 'navigate' ||
     (event.request.headers.get('accept') && event.request.headers.get('accept').includes('text/html'));
 
@@ -66,12 +68,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // JS, CSS, Icons: Stale-While-Revalidate (instant load + background update)
+  // JS, CSS, Icons: Stale-While-Revalidate keyed by pathname (prevents duplicate ?v= entries)
   event.respondWith(
     caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
       const fetchPromise = fetch(event.request).then((networkResponse) => {
         if (networkResponse && networkResponse.status === 200) {
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, networkResponse.clone()));
+          const cleanKey = new Request(url.origin + url.pathname);
+          caches.open(CACHE_NAME).then((cache) => cache.put(cleanKey, networkResponse.clone()));
         }
         return networkResponse;
       }).catch(() => cachedResponse);

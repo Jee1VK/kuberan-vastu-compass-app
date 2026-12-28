@@ -13,8 +13,8 @@ android {
         applicationId "com.kuberansilks.vastucompass"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 4
-        versionName "5.9.2"
+        versionCode 5
+        versionName "6.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -35,8 +35,11 @@ android {
     }
     buildTypes {
         release {
+            def isReleaseTask = gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') }
             if (signingConfigs.release.storeFile != null && signingConfigs.release.storeFile.exists()) {
                 signingConfig signingConfigs.release
+            } else if (isReleaseTask) {
+                throw new GradleException("Release keystore missing! Configure android/keystore.properties or KUBERAN_KEYSTORE_PATH env vars before building a release APK/AAB.")
             }
             minifyEnabled true
             shrinkResources true

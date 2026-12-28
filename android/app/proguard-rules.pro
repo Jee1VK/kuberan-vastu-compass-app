@@ -14,7 +14,7 @@
 
 # Uncomment this to preserve the line number information for
 # debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+-keepattributes SourceFile,LineNumberTable
 
 # Keep custom Capacitor plugins & @PluginMethod reflective entrypoints under R8
 -keep @com.getcapacitor.annotation.CapacitorPlugin class * { *; }

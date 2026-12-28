@@ -9,9 +9,9 @@
   <!-- PWA & Meta -->
   <meta name="theme-color" content="#08111e">
   <meta name="description" content="Privacy Policy, Hardware Permissions Disclosures, and Traditional Vedic Architectural Disclaimers for KUBERAN Vastu Compass.">
-  <link rel="icon" type="image/svg+xml" href="icon.svg?v=5.3.0">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=5.3.0">
-  <link rel="stylesheet" href="style.css?v=5.3.0">
+  <link rel="icon" type="image/svg+xml" href="icon.svg?v=6.0.0">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6.0.0">
+  <link rel="stylesheet" href="style.css?v=6.0.0">
 
   <style>
     body {
@@ -269,7 +269,7 @@
         <strong>Zero Tracking Cookies &amp; Zero External CDNs:</strong> This application does not deploy advertising trackers, third-party analytics pixels, profiling cookies, or third-party runtime JavaScript/font CDNs. All geomagnetic (WMM-2025) and Vastu calculation libraries are bundled locally inside the app.
       </p>
       <p>
-        <strong>Browser / App LocalStorage:</strong> The app uses device-local <code>localStorage</code> strictly to save your preferences and site audit data on your own device—specifically: your selected language, dial theme, 8/16/32 zone mode, manual calibration offset, disclaimer acceptance record (<code>kuberan_shastra_disclaimer_accepted</code>), and your saved property room audit entries (<strong><code>kuberan_site_walkthrough_logs</code></strong>). None of these keys are uploaded to any server.
+        <strong>Browser / App LocalStorage:</strong> The app uses device-local <code>localStorage</code> strictly to save your preferences and site audit data on your own device—specifically: your selected language, dial theme, 8/16/32 zone mode, manual calibration offset (<code>kuberan-vastu-compass-offset</code>), haptics toggle (<code>kuberan_haptics</code>), sensor preference (<code>kuberan_compass_sensor_enabled</code>), Vastu grid toggle (<code>kuberan_vastu_grid</code>), remedies visibility toggle (<code>kuberan_show_vastu_remedies</code>), OTA check timestamp (<code>kuberan_ota_last_check_ts</code>), disclaimer acceptance record (<code>kuberan_shastra_disclaimer_accepted</code>), and your saved property room audit entries (<strong><code>kuberan_site_walkthrough_logs</code></strong>). None of these keys are uploaded to any server.
       </p>
       <p>
         <strong>Optional Over-The-Air (OTA) Manifest Check:</strong> To deliver bug fixes and Vastu data updates to native builds, the app performs an optional read-only HTTPS GET request to <code>https://jee1vk.github.io/kuberan-vastu-compass-app/ota-manifest.json</code> (hosted on GitHub Pages static CDN) and verifies any downloaded bundle against its cryptographic SHA-256 digest before activation. No personal data, walkthrough logs, location coordinates, or custom device identifiers are transmitted; only standard HTTPS transport metadata (such as your IP address) is processed by GitHub Pages to serve the static file.
@@ -318,7 +318,7 @@
 
     <footer class="legal-footer">
       <p>
-        © <script>document.write(new Date().getFullYear())</script> Kuberan Silks • Precision Vedic Architecture Edition v5.9.2<br>
+        © <span id="copyrightYear">2026</span> Kuberan Silks • Precision Vedic Architecture Edition v6.0.0<br>
         <a href="./index.html">Launch Compass</a> • <a href="./terms.html">Terms of Use</a> • <a href="https://kuberansilks.com/" target="_blank" rel="noopener noreferrer">Visit Kuberan Silks</a>
       </p>
     </footer>
@@ -391,6 +391,11 @@
             var keys = getKuberanKeys();
             keys.forEach(function (k) { localStorage.removeItem(k); });
             try { sessionStorage.clear(); } catch (e) {}
+            if ('caches' in window) {
+              caches.keys().then(function (cKeys) {
+                return Promise.all(cKeys.map(function (ck) { return caches.delete(ck); }));
+              }).catch(function () {});
+            }
             if (statusEl) {
               statusEl.style.color = '#4ade80';
               statusEl.textContent = 'Erased ' + keys.length + ' local Kuberan key(s). Reload the app for a clean slate.';

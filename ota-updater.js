@@ -1,5 +1,5 @@
 /**
- * KUBERAN Vastu Compass — ota-updater.js (v5.9.2)
+ * KUBERAN Vastu Compass — ota-updater.js (v6.0.0)
  * PWA-style self-hosted Over-The-Air (OTA) Live Update controller for Capacitor native APKs.
  * Fetches ota-manifest.json over HTTPS, verifies SHA-256 natively, stages in background,
  * and applies seamlessly on user tap or next cold start with automatic crash rollback.
@@ -11,7 +11,7 @@
   'use strict';
 
   var MANIFEST_URL = 'https://jee1vk.github.io/kuberan-vastu-compass-app/ota-manifest.json';
-  var BUNDLED_VERSION = '5.9.2';
+  var BUNDLED_VERSION = '6.0.0';
   var AUTO_CHECK_INTERVAL_MS = 2 * 60 * 1000; // 2 minutes between background checks
   var LAST_CHECK_KEY = 'kuberan_ota_last_check_ts';
 
@@ -248,10 +248,8 @@
       });
     }
 
-    // Confirm boot health immediately so native rollback watchdog commits this bundle
-    if (plugin) {
-      Promise.resolve(plugin.notifyAppReady()).catch(function () {});
-    }
+    // Watchdog confirmation is called by app.js after init() finishes cleanly (KuberanOta.notifyReady).
+    // Fallback timer only handles standalone test pages without app.js.
 
     refreshStatusUI();
 
@@ -260,10 +258,18 @@
     // Silent background update check 3s after boot (never slows cold start)
     setTimeout(function () { checkForUpdate({ manual: false }); }, 3000);
 
-    // Re-check when returning from background (throttled to 30 min)
+    // Re-check when returning from background (throttled to 2 min)
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) checkForUpdate({ manual: false });
     });
+  }
+
+  function notifyReady() {
+    var plugin = getNativePlugin();
+    if (plugin && typeof plugin.notifyAppReady === 'function') {
+      return Promise.resolve(plugin.notifyAppReady()).catch(function () {});
+    }
+    return Promise.resolve();
   }
 
   if (typeof document !== 'undefined') {
@@ -281,6 +287,7 @@
     checkForUpdate: checkForUpdate,
     applyStagedUpdate: applyStagedUpdate,
     resetToBuiltIn: resetToBuiltIn,
-    refreshStatusUI: refreshStatusUI
+    refreshStatusUI: refreshStatusUI,
+    notifyReady: notifyReady
   };
 });

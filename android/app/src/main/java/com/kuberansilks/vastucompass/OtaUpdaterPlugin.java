@@ -202,7 +202,16 @@ public class OtaUpdaterPlugin extends Plugin {
                     return;
                 }
 
-                // 4. Atomically place into ota_bundles/<version>
+                // 4. Refuse overwriting the currently active live WebView directory
+                SharedPreferences capPrefsCheck = ctx.getSharedPreferences(WebView.WEBVIEW_PREFS_NAME, Activity.MODE_PRIVATE);
+                String liveBasePath = capPrefsCheck.getString(WebView.CAP_SERVER_PATH, "");
+                if (liveBasePath != null && !liveBasePath.isEmpty() && targetDir.getAbsolutePath().equals(liveBasePath)) {
+                    deleteRecursively(stagingDir);
+                    call.reject("Version v" + safeVersion + " is already active on device");
+                    return;
+                }
+
+                // Atomically place into ota_bundles/<version>
                 if (targetDir.exists()) {
                     deleteRecursively(targetDir);
                 }

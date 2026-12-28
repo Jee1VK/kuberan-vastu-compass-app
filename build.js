@@ -206,7 +206,7 @@ const manifest = {
   bundleUrl: `${OTA_BASE_URL}/ota-bundle.zip`,
   sha256,
   sizeBytes: zipBuf.length,
-  notes: 'v5.9.2: design-studio A11y polish, Indic line-height, dock i18n, Muhurta fmt fix, DPDP controls & synced version tags.'
+  notes: 'v6.0.0: P0 crash fixes, safe OTA watchdog ordering, API 36, WCAG 2.2 AA contrast & focus rings, 5-lang DMRA & Unicode fixes.'
 };
 const otaManifestPath = path.join(rootDir, 'ota-manifest.json');
 fs.writeFileSync(otaManifestPath, JSON.stringify(manifest, null, 2) + '\n', 'utf8');

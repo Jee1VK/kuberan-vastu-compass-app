@@ -1,9 +1,9 @@
 {
-  "version": "5.9.2",
+  "version": "6.0.0",
   "minNativeVersion": "5.9.0",
-  "buildTime": "2026-12-21T07:20:22.136Z",
+  "buildTime": "2026-12-28T15:12:59.255Z",
   "bundleUrl": "https://jee1vk.github.io/kuberan-vastu-compass-app/ota-bundle.zip",
-  "sha256": "73b340df9278a37332e7907606d6abc57d0e1ea52a34226c26495e344290bca6",
-  "sizeBytes": 1859606,
-  "notes": "v5.9.2: design-studio A11y polish, Indic line-height, dock i18n, Muhurta fmt fix, DPDP controls & synced version tags."
+  "sha256": "6a48dce06ed351642d8a86e1b51d046d3ce38d2c4caff5e8c4435a621bdf5ab5",
+  "sizeBytes": 1869423,
+  "notes": "v6.0.0: P0 crash fixes, safe OTA watchdog ordering, API 36, WCAG 2.2 AA contrast & focus rings, 5-lang DMRA & Unicode fixes."
 }
