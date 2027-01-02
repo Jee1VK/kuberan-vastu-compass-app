@@ -74,7 +74,7 @@
   let retailProfile = 'apparel_silk_sarees'; // 'apparel_silk_sarees', 'jewelry_luxury', 'general_commercial'
   let roomCategoryTab = 'residential'; // 'residential' or 'commercial'
   let selectedPlotShape = 'Shermukhi';
-  // v5.5.0 Field Powerhouse States
+  // Field Powerhouse States
   let isHeadingFrozen = false;
   let frozenHeadingVal = null;
   let frozenCssVal = null;      // unwrapped CSS rotation held while frozen (the dial has a CSS transition: never feed it a wrapped jump)
@@ -503,7 +503,7 @@ const stabilizer = new CompassStabilizer({
 
   // ═══ §3 MATH ═══════════════════════════════════════════════════
   // Pure math functions. Future: extract to math.js utility module.
-  // ── v5.8.0: circular (sin/cos) EMA pre-filter ─────────────────────────
+  // ── Circular (sin/cos) EMA pre-filter ─────────────────────────
   // Raw headings are averaged as unit vectors: s += a(sin θ − s), c += a(cos θ − c), θ = atan2(s, c).
   // The output is wrapped to [0, 360); CompassStabilizer then accumulates the SHORTEST delta into an
   // unwrapped angle, which is what drives the dial's CSS rotate() (it has a transition, so it must never wrap).
@@ -740,93 +740,6 @@ const stabilizer = new CompassStabilizer({
     const toggleGrid = document.getElementById('toggle-vastu-grid');
     const showGrid = toggleGrid && toggleGrid.checked;
 
-    if (false /* compassMode === 'simple' — removed: app locked to Vastu mode */) {
-      // SIMPLE COMPASS DIAL — Dead code, kept for reference
-      svgContent += `<circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="2"/>`;
-      svgContent += `<circle cx="${cx}" cy="${cy}" r="${rOuter - 18}" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/>`;
-      svgContent += `<circle cx="${cx}" cy="${cy}" r="116" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1" stroke-dasharray="4,4"/>`;
-
-      // Degree Ticks (Every 2°, 10°, 30°)
-      for (let deg = 0; deg < 360; deg += 2) {
-        const rad = (deg - 90) * (Math.PI / 180);
-        const is30 = deg % 30 === 0;
-        const is10 = deg % 10 === 0;
-
-        let tickLen = 7;
-        let strokeWidth = 1;
-        let strokeOpacity = 0.35;
-
-        if (is30) {
-          tickLen = 16;
-          strokeWidth = 2.5;
-          strokeOpacity = 0.9;
-        } else if (is10) {
-          tickLen = 12;
-          strokeWidth = 1.5;
-          strokeOpacity = 0.6;
-        }
-
-        const x1 = cx + (rOuter - 2) * Math.cos(rad);
-        const y1 = cy + (rOuter - 2) * Math.sin(rad);
-        const x2 = cx + (rOuter - 2 - tickLen) * Math.cos(rad);
-        const y2 = cy + (rOuter - 2 - tickLen) * Math.sin(rad);
-
-        const strokeColor = (deg === 0) ? 'var(--accent-north)' : 'currentColor';
-        svgContent += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${strokeColor}" stroke-width="${strokeWidth}" stroke-opacity="${strokeOpacity}"/>`;
-
-        // Degree Numbers (every 30°, skipping cardinal positions)
-        if (is30 && deg % 90 !== 0) {
-          const textR = rOuter - 29;
-          const tx = cx + textR * Math.cos(rad);
-          const ty = cy + textR * Math.sin(rad);
-          svgContent += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="currentColor" fill-opacity="0.7" transform="rotate(${deg}, ${tx.toFixed(1)}, ${ty.toFixed(1)})">${deg}</text>`;
-        }
-      }
-
-      // Compass Rose 8-Point Star
-      svgContent += `
-        <g class="compass-rose-star" opacity="0.85">
-          <polygon points="${cx},${cy - 120} ${cx + 12},${cy - 20} ${cx},${cy}" fill="var(--accent-north)" />
-          <polygon points="${cx},${cy - 120} ${cx - 12},${cy - 20} ${cx},${cy}" fill="rgba(239, 68, 68, 0.4)" />
-          <polygon points="${cx},${cy + 120} ${cx - 12},${cy + 20} ${cx},${cy}" fill="var(--accent-cyan)" opacity="0.9" />
-          <polygon points="${cx},${cy + 120} ${cx + 12},${cy + 20} ${cx},${cy}" fill="var(--accent-cyan)" opacity="0.4" />
-          <polygon points="${cx + 120},${cy} ${cx + 20},${cy + 12} ${cx},${cy}" fill="var(--accent-cyan)" opacity="0.9" />
-          <polygon points="${cx + 120},${cy} ${cx + 20},${cy - 12} ${cx},${cy}" fill="var(--accent-cyan)" opacity="0.4" />
-          <polygon points="${cx - 120},${cy} ${cx - 20},${cy - 12} ${cx},${cy}" fill="var(--accent-cyan)" opacity="0.9" />
-          <polygon points="${cx - 120},${cy} ${cx - 20},${cy + 12} ${cx},${cy}" fill="var(--accent-cyan)" opacity="0.4" />
-          <polygon points="${cx + 80},${cy - 80} ${cx + 14},${cy - 14} ${cx},${cy}" fill="var(--accent-cyan)" opacity="0.65" />
-          <polygon points="${cx + 80},${cy + 80} ${cx + 14},${cy + 14} ${cx},${cy}" fill="var(--accent-cyan)" opacity="0.65" />
-          <polygon points="${cx - 80},${cy + 80} ${cx - 14},${cy + 14} ${cx},${cy}" fill="var(--accent-cyan)" opacity="0.65" />
-          <polygon points="${cx - 80},${cy - 80} ${cx - 14},${cy - 14} ${cx},${cy}" fill="var(--accent-cyan)" opacity="0.65" />
-        </g>
-      `;
-
-      // Cardinal & Intercardinal Typography
-      const cardinals = [
-        { label: 'N', deg: 0, r: rOuter - 32, size: 24, weight: '800', color: 'var(--accent-north)', hasDeg: false },
-        { label: 'E', deg: 90, r: rOuter - 32, size: 22, weight: '700', color: 'currentColor', hasDeg: true, degNum: '90' },
-        { label: 'S', deg: 180, r: rOuter - 32, size: 22, weight: '700', color: 'currentColor', hasDeg: true, degNum: '180' },
-        { label: 'W', deg: 270, r: rOuter - 32, size: 22, weight: '700', color: 'currentColor', hasDeg: true, degNum: '270' },
-        { label: 'NE', deg: 45, r: rOuter - 29, size: 13, weight: '600', color: 'currentColor', hasDeg: false },
-        { label: 'SE', deg: 135, r: rOuter - 29, size: 13, weight: '600', color: 'currentColor', hasDeg: false },
-        { label: 'SW', deg: 225, r: rOuter - 29, size: 13, weight: '600', color: 'currentColor', hasDeg: false },
-        { label: 'NW', deg: 315, r: rOuter - 29, size: 13, weight: '600', color: 'currentColor', hasDeg: false }
-      ];
-
-      cardinals.forEach(c => {
-        const rad = (c.deg - 90) * (Math.PI / 180);
-        const tx = cx + c.r * Math.cos(rad);
-        const ty = cy + c.r * Math.sin(rad);
-        svgContent += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${c.size}" font-weight="${c.weight}" fill="${c.color}" transform="rotate(${c.deg}, ${tx.toFixed(1)}, ${ty.toFixed(1)})">${c.label}</text>`;
-        if (c.hasDeg) {
-          const numR = c.r - 18;
-          const nx = cx + numR * Math.cos(rad);
-          const ny = cy + numR * Math.sin(rad);
-          svgContent += `<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="600" fill="currentColor" fill-opacity="0.7" transform="rotate(${c.deg}, ${nx.toFixed(1)}, ${ny.toFixed(1)})">${c.degNum}</text>`;
-        }
-      });
-
-    } else {
       // -------------------------------------------------------------
       // VASTU COMPASS DIAL (8 Zones / 16 Zones / 32 Padas)
       // -------------------------------------------------------------
@@ -1081,7 +994,6 @@ const stabilizer = new CompassStabilizer({
       
       // Outer rim box
       svgContent += `<rect x="${startX}" y="${startY}" width="${gridSize}" height="${gridSize}" fill="none" stroke="var(--kuberan-gold)" stroke-width="2" stroke-opacity="0.6"/>`;
-    }
 
     // ─── Golden Solar Azimuth Marker on Dial Outer Ring ───
     try {
@@ -1948,7 +1860,7 @@ const stabilizer = new CompassStabilizer({
     }
   }
 
-  // --- Camera AR Mode (v5.5.2 Fullscreen Viewfinder & Spatial HUD) ---
+  // --- Camera AR Mode (Fullscreen Viewfinder & Spatial HUD) ---
   async function toggleCameraAR() {
     if (isCameraToggling) return;
     isCameraToggling = true;
@@ -3031,7 +2943,7 @@ https://kuberansilks.com/`;
   // All event listener bindings.
   // Future: extract to events.js or framework component lifecycle.
   function setupEventListeners() {
-    // ─── v5.3.0 Quick Strip Controls (Zones 8Z/16Z/32P + Grid + AR + North) ───
+    // ─── Quick Strip Controls (Zones 8Z/16Z/32P + Grid + AR + North) ───
     const btnQuickZone8 = document.getElementById('btnQuickZone8');
     const btnQuickZone16 = document.getElementById('btnQuickZone16');
     const btnQuickZone32 = document.getElementById('btnQuickZone32');
@@ -3203,7 +3115,7 @@ https://kuberansilks.com/`;
 
     // Sector Preview Reset Button
     
-    // ─── v5.5.0 Powerhouse Event Listeners ───
+    // ─── Powerhouse Event Listeners ───
     // 1. Freeze Compass Reading Button + AR Freeze Button + 5-Second Precision Survey Lock
     const btnFreezeHeading = document.getElementById('btnFreezeHeading');
     const freezePillText = document.getElementById('freezePillText');
@@ -3445,7 +3357,7 @@ https://kuberansilks.com/`;
 
     // 7. AR Snapshot Modal Actions
     
-    // ─── v5.5.0 Fullscreen AR Viewfinder HUD Listeners ───
+    // ─── Fullscreen AR Viewfinder HUD Listeners ───
     const btnCloseArFs = document.getElementById('btnCloseArFs');
     if (btnCloseArFs) {
       btnCloseArFs.addEventListener('click', () => {
