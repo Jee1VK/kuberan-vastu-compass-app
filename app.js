@@ -1,5 +1,5 @@
 /**
- * KUBERAN VASTU COMPASS APP v6.0.0
+ * KUBERAN VASTU COMPASS APP v6.0.1
  * High Precision Vedic Architecture & Mobile Compass
  * 
  * ═══════════════════════════════════════════════════════════════════

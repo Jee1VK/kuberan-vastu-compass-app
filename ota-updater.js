@@ -1,5 +1,5 @@
 /**
- * KUBERAN Vastu Compass — ota-updater.js (v6.0.0)
+ * KUBERAN Vastu Compass — ota-updater.js (v6.0.1)
  * PWA-style self-hosted Over-The-Air (OTA) Live Update controller for Capacitor native APKs.
  * Fetches ota-manifest.json over HTTPS, verifies SHA-256 natively, stages in background,
  * and applies seamlessly on user tap or next cold start with automatic crash rollback.
@@ -11,8 +11,8 @@
   'use strict';
 
   var MANIFEST_URL = 'https://jee1vk.github.io/kuberan-vastu-compass-app/ota-manifest.json';
-  var BUNDLED_VERSION = '6.0.0';
-  var AUTO_CHECK_INTERVAL_MS = 2 * 60 * 1000; // 2 minutes between background checks
+  var BUNDLED_VERSION = '6.0.1';
+  var AUTO_CHECK_INTERVAL_MS = 60 * 1000; // Check every 60s on resume so latest version is always active
   var LAST_CHECK_KEY = 'kuberan_ota_last_check_ts';
 
   var isChecking = false;
@@ -78,15 +78,15 @@
     }
     try {
       var st = await plugin.getStatus();
-      var label = st.isOtaActive
-        ? 'Live OTA v' + st.currentVersion + ' (APK Base v' + st.nativeVersion + ')'
-        : 'Built-in APK v' + st.currentVersion + ' (Up to date)';
+      var label = 'Running v' + st.currentVersion + (st.isOtaActive ? ' (Up to date • Auto-update active)' : ' (Up to date)');
       if (st.pendingVersion) {
         stagedVersion = st.pendingVersion;
-        label += ' • v' + st.pendingVersion + ' staged';
-        showUpdateBanner(st.pendingVersion, '');
+        label = 'Applying latest update v' + st.pendingVersion + '...';
+        setStatusUI(label, false);
+        applyStagedUpdate(true);
+        return st;
       }
-      setStatusUI(label, !!st.isOtaActive);
+      setStatusUI(label, false);
       return st;
     } catch (e) {
       setStatusUI('Built-in APK v' + BUNDLED_VERSION, false);
@@ -159,8 +159,8 @@
         return { status: 'ready', version: manifest.version };
       }
 
-      // Download & verify SHA-256 silently in background
-      if (manual) setStatusUI('Downloading live update v' + manifest.version + '...');
+      // Download, verify SHA-256, and immediately switch to the latest version
+      setStatusUI('Updating to v' + manifest.version + '...');
       await plugin.downloadAndStage({
         url: manifest.bundleUrl,
         version: manifest.version,
@@ -168,9 +168,10 @@
       });
 
       stagedVersion = manifest.version;
-      showUpdateBanner(manifest.version, manifest.notes || '');
-      setStatusUI('Update v' + manifest.version + ' ready — tap Update Now', !!st.isOtaActive);
-      return { status: 'staged', version: manifest.version };
+      showUpdateBanner(manifest.version, 'Applying latest version...');
+      setStatusUI('Switching to v' + manifest.version + '...', false);
+      await applyStagedUpdate(true);
+      return { status: 'applied', version: manifest.version };
     } catch (err) {
       if (manual) setStatusUI('Update check failed (' + (err && err.message ? err.message : 'network error') + ')');
       return { status: 'error', error: err && err.message };
@@ -255,10 +256,10 @@
 
     if (!plugin) return;
 
-    // Silent background update check 3s after boot (never slows cold start)
-    setTimeout(function () { checkForUpdate({ manual: false }); }, 3000);
+    // Silent automatic update check shortly after boot so the latest version is always active
+    setTimeout(function () { checkForUpdate({ manual: false }); }, 1500);
 
-    // Re-check when returning from background (throttled to 2 min)
+    // Re-check whenever returning from background (throttled to 60s)
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) checkForUpdate({ manual: false });
     });
